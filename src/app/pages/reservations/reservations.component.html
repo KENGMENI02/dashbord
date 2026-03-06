@@ -1,0 +1,206 @@
+<!-- ================================================ -->
+<!-- PAGE RÉSERVATIONS                              -->
+<!-- ================================================ -->
+
+<!-- En-tête -->
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Gestion</p>
+    <h1 class="text-2xl font-bold text-[#1e2a47]">Réservations</h1>
+  </div>
+
+  <!-- Bouton + Nouvelle réservation / ✕ Annuler -->
+  <!-- (click) → Event Binding : bascule le formulaire -->
+  <button
+    [class]="formulaireVisible
+      ? 'flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors'
+      : 'flex items-center gap-2 text-sm px-4 py-2 rounded-lg bg-blue-700 text-white hover:bg-blue-800 transition-colors'"
+    (click)="toggleFormulaire()">
+    {{ formulaireVisible ? '✕ Annuler' : '+ Nouvelle réservation' }}
+  </button>
+</div>
+
+<!-- ============================================ -->
+<!-- NOTIFICATIONS                               -->
+<!-- ============================================ -->
+<div *ngIf="notificationService.messages.length > 0"
+     class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 mb-4
+            flex justify-between items-start">
+  <div>
+    <p *ngFor="let msg of notificationService.messages"
+       class="text-sm text-blue-700">✅ {{ msg }}</p>
+  </div>
+  <button
+    class="text-xs text-blue-400 hover:text-blue-700 ml-4 shrink-0"
+    (click)="notificationService.effacerNotifications()">
+    Effacer
+  </button>
+</div>
+
+<!-- ============================================ -->
+<!-- FORMULAIRE NOUVELLE RÉSERVATION             -->
+<!-- ============================================ -->
+<!-- *ngIf → affiche le formulaire si formulaireVisible = true -->
+<div *ngIf="formulaireVisible"
+     class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 mb-6">
+
+  <h2 class="text-base font-semibold text-[#1e2a47] mb-4">
+    Nouvelle réservation
+  </h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+    <!-- Nom du client -->
+    <!-- [(ngModel)] → Two-Way Binding -->
+    <div>
+      <label class="block text-xs text-gray-500 mb-1">Nom du client</label>
+      <input
+        type="text"
+        [(ngModel)]="nouvelleReservation.client"
+        name="client"
+        placeholder="Nom du client"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+               focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    </div>
+
+    <!-- Sélection chambre -->
+    <!-- [(ngModel)] + NgFor → Two-Way Binding sur la liste des chambres -->
+    <div>
+      <label class="block text-xs text-gray-500 mb-1">Chambre</label>
+      <select
+        [(ngModel)]="nouvelleReservation.chambreId"
+        name="chambreId"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+               focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+        <option [value]="0">Sélectionner une chambre</option>
+        <!-- NgFor → boucle sur toutes les chambres disponibles -->
+        <option
+          *ngFor="let chambre of chambresService.getChambres()"
+          [value]="chambre.id">
+          N° {{ chambre.numero }} - {{ chambre.type }} ({{ chambre.prix }}€)
+        </option>
+      </select>
+    </div>
+
+    <!-- Date d'arrivée -->
+    <div>
+      <label class="block text-xs text-gray-500 mb-1">Date d'arrivée</label>
+      <input
+        type="date"
+        [(ngModel)]="nouvelleReservation.dateArrivee"
+        name="dateArrivee"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+               focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    </div>
+
+    <!-- Date de départ -->
+    <div>
+      <label class="block text-xs text-gray-500 mb-1">Date de départ</label>
+      <input
+        type="date"
+        [(ngModel)]="nouvelleReservation.dateDepart"
+        name="dateDepart"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+               focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    </div>
+
+    <!-- Statut -->
+    <div>
+      <label class="block text-xs text-gray-500 mb-1">Statut</label>
+      <select
+        [(ngModel)]="nouvelleReservation.statut"
+        name="statut"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+               focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+        <option value="en-attente">En attente</option>
+        <option value="confirmee">Confirmée</option>
+        <option value="annulee">Annulée</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Message d'erreur -->
+  <!-- *ngIf → affiche si erreur non vide -->
+  <div *ngIf="erreur"
+       class="bg-red-50 text-red-500 text-xs rounded-lg px-3 py-2 mt-4">
+    ⚠️ {{ erreur }}
+  </div>
+
+  <!-- Bouton Enregistrer -->
+  <!-- (click) → Event Binding : appelle onAjouter() -->
+  <button
+    class="mt-4 bg-blue-700 text-white text-sm font-semibold px-6 py-2.5
+           rounded-lg hover:bg-blue-800 transition-colors"
+    (click)="onAjouter()">
+    Enregistrer la réservation
+  </button>
+
+</div>
+
+<!-- ============================================ -->
+<!-- TABLEAU DES RÉSERVATIONS                    -->
+<!-- ============================================ -->
+<div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+
+  <table class="w-full text-sm">
+
+    <!-- En-tête du tableau -->
+    <thead class="bg-gray-50 border-b border-gray-100">
+      <tr>
+        <th class="text-left text-xs text-gray-400 uppercase px-4 py-3">Client</th>
+        <th class="text-left text-xs text-gray-400 uppercase px-4 py-3">Arrivée</th>
+        <th class="text-left text-xs text-gray-400 uppercase px-4 py-3">Départ</th>
+        <th class="text-left text-xs text-gray-400 uppercase px-4 py-3">Statut</th>
+        <th class="text-left text-xs text-gray-400 uppercase px-4 py-3">Action</th>
+      </tr>
+    </thead>
+
+    <!-- Corps du tableau -->
+    <tbody>
+      <!-- NgFor → boucle sur toutes les réservations -->
+      <tr *ngFor="let reservation of reservationsService.getReservations()"
+          class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+
+        <!-- Client → Interpolation -->
+        <td class="px-4 py-3 font-medium text-[#1e2a47]">
+          {{ reservation.client }}
+        </td>
+
+        <!-- Date arrivée → Interpolation -->
+        <td class="px-4 py-3 text-gray-500">
+          {{ reservation.dateArrivee }}
+        </td>
+
+        <!-- Date départ → Interpolation -->
+        <td class="px-4 py-3 text-gray-500">
+          {{ reservation.dateDepart }}
+        </td>
+
+        <!-- Badge statut → NgClass selon statut -->
+        <td class="px-4 py-3">
+          <span
+            class="text-xs px-2 py-1 rounded-full font-medium"
+            [class]="getClassesStatut(reservation.statut)">
+            {{ reservation.statut === 'confirmee' ? 'Confirmée' :
+               reservation.statut === 'en-attente' ? 'En attente' : 'Annulée' }}
+          </span>
+        </td>
+
+        <!-- Bouton Supprimer -->
+        <!-- (click) → Event Binding : appelle onSupprimer() -->
+        <td class="px-4 py-3">
+          <button
+            class="text-xs bg-red-50 text-red-500 px-3 py-1.5 rounded-lg
+                   hover:bg-red-100 transition-colors"
+            (click)="onSupprimer(reservation.id)">
+            🗑️ Supprimer
+          </button>
+        </td>
+
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

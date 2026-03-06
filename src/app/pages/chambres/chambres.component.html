@@ -1,0 +1,68 @@
+<!-- ================================================ -->
+<!-- PAGE LISTE DES CHAMBRES                        -->
+<!-- ================================================ -->
+
+<!-- En-tête -->
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Gestion</p>
+    <h1 class="text-2xl font-bold text-[#1e2a47]">Chambres</h1>
+  </div>
+
+  <!-- Filtre par type -->
+  <!-- [(ngModel)] → Two-Way Binding : lie filtreType au select -->
+  <div class="flex flex-col items-end">
+    <label class="text-xs text-gray-400 mb-1">Filtrer par type</label>
+    <select
+      [(ngModel)]="filtreType"
+      name="filtreType"
+      class="border border-gray-300 rounded-lg px-3 py-2 text-sm
+             focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+      <option value="tous">Tous les types</option>
+      <option value="simple">Simple</option>
+      <option value="double">Double</option>
+      <option value="suite">Suite</option>
+    </select>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- NOTIFICATIONS                               -->
+<!-- ============================================ -->
+<!-- *ngIf → affiche uniquement si des notifications existent -->
+<div *ngIf="notificationService.messages.length > 0"
+     class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 mb-4
+            flex justify-between items-start">
+  <div>
+    <p *ngFor="let msg of notificationService.messages"
+       class="text-sm text-blue-700">
+      ✅ {{ msg }}
+    </p>
+  </div>
+  <!-- Bouton Effacer les notifications -->
+  <button
+    class="text-xs text-blue-400 hover:text-blue-700 ml-4 shrink-0"
+    (click)="notificationService.effacerNotifications()">
+    Effacer
+  </button>
+</div>
+
+<!-- ============================================ -->
+<!-- LISTE DES CHAMBRES                          -->
+<!-- ============================================ -->
+
+<!-- *ngIf → message si aucune chambre trouvée -->
+<div *ngIf="getChambresFiltrees().length === 0"
+     class="text-center text-gray-400 py-16 text-sm">
+  🔍 Aucune chambre trouvée
+</div>
+
+<!-- NgFor → boucle sur les chambres filtrées -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  <app-carte-chambre
+    *ngFor="let chambre of getChambresFiltrees(); track chambre.id"
+    [chambre]="chambre"
+    (toggle)="onToggle($event)"
+    (voirDetail)="voirDetail($event)">
+  </app-carte-chambre>
+</div>

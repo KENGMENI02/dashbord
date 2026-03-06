@@ -1,0 +1,10 @@
+.special{
+    box-shadow: 0 0 10px rgba(255, 215,0, 0.5);
+}
+.saveable{
+    border-left: 4px solid green;
+}
+.modified{
+ background-color: #fff3cd;
+ font-style: italic;
+}

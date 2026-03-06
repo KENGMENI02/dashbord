@@ -1,0 +1,16 @@
+header {
+    /* border: 2px solid black; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 160px;
+    background-color: rgb(20, 0, 34);
+    color: white;
+}
+
+ul {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    list-style: none;
+}

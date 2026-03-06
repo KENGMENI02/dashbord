@@ -1,0 +1,118 @@
+<!-- ================================================ -->
+<!-- PAGE DETAIL CHAMBRE                            -->
+<!-- ================================================ -->
+
+<!-- Bouton retour -->
+<button
+  class="flex items-center gap-2 text-sm text-gray-500
+         hover:text-blue-700 transition-colors mb-6"
+  (click)="retourListe()">
+  ← Retour à la liste
+</button>
+
+<!-- ============================================ -->
+<!-- SI LA CHAMBRE EXISTE                        -->
+<!-- ============================================ -->
+<div *ngIf="chambre">
+
+  <!-- En-tête -->
+  <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 mb-4">
+
+    <div class="flex items-start justify-between">
+      <div>
+        <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">
+          Chambre
+        </p>
+        <!-- Interpolation → numéro de chambre -->
+        <h1 class="text-3xl font-bold text-[#1e2a47]">
+          N° {{ chambre.numero }}
+        </h1>
+        <p class="text-sm text-gray-400 mt-1">
+          <!-- Interpolation → type et étage -->
+          {{ chambre.type | titlecase }} · Étage {{ chambre.etage }}
+        </p>
+      </div>
+
+      <!-- Badge disponibilité -->
+      <span *ngIf="chambre.disponible"
+            class="text-xs bg-green-100 text-green-600 px-3 py-1
+                   rounded-full font-medium">
+        ● Disponible
+      </span>
+      <span *ngIf="!chambre.disponible"
+            class="text-xs bg-red-100 text-red-500 px-3 py-1
+                   rounded-full font-medium">
+        ● Occupée
+      </span>
+    </div>
+
+  </div>
+
+  <!-- Détails -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+
+    <!-- Type -->
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Type</p>
+      <!-- Interpolation → type de chambre -->
+      <p class="text-lg font-bold text-[#1e2a47]">
+        {{ chambre.type | titlecase }}
+      </p>
+    </div>
+
+    <!-- Étage -->
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Étage</p>
+      <!-- Interpolation → étage -->
+      <p class="text-lg font-bold text-[#1e2a47]">
+        Étage {{ chambre.etage }}
+      </p>
+    </div>
+
+    <!-- Prix -->
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">
+        Prix par nuit
+      </p>
+      <!-- Interpolation → prix -->
+      <p class="text-lg font-bold text-[#1e2a47]">
+        {{ chambre.prix }}€
+      </p>
+    </div>
+
+    <!-- Statut -->
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">
+        Statut
+      </p>
+      <p [class]="chambre.disponible
+            ? 'text-lg font-bold text-green-600'
+            : 'text-lg font-bold text-red-500'">
+        {{ chambre.disponible ? 'Disponible' : 'Occupée' }}
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Description -->
+  <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">
+      Description
+    </p>
+    <!-- Interpolation → description -->
+    <p class="text-sm text-gray-600">{{ chambre.description }}</p>
+  </div>
+
+</div>
+
+<!-- ============================================ -->
+<!-- SI LA CHAMBRE N'EXISTE PAS                  -->
+<!-- ============================================ -->
+<div *ngIf="!chambre"
+     class="text-center py-16">
+  <p class="text-4xl mb-4">🔍</p>
+  <p class="text-lg font-bold text-gray-500">Chambre introuvable</p>
+  <p class="text-sm text-gray-400 mt-2">
+    La chambre demandée n'existe pas
+  </p>
+</div>

@@ -1,0 +1,121 @@
+<!-- ================================================ -->
+<!-- PAGE PROFIL                                    -->
+<!-- ================================================ -->
+
+<!-- En-tête -->
+<div class="mb-6">
+  <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Compte</p>
+  <h1 class="text-2xl font-bold text-[#1e2a47]">Mon Profil</h1>
+</div>
+
+<div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 max-w-lg">
+
+  <!-- Avatar + nom -->
+  <div class="flex items-center gap-4 mb-6">
+
+    <!-- Avatar avec initiale -->
+    <div class="w-14 h-14 rounded-full bg-blue-700 text-white
+                flex items-center justify-center text-2xl font-bold shrink-0">
+      <!-- Interpolation → première lettre du nom en majuscule -->
+      {{ authService.nomUtilisateur.charAt(0).toUpperCase() }}
+    </div>
+
+    <div>
+      <!-- Nom → Interpolation -->
+      <p class="font-semibold text-[#1e2a47]">
+        {{ authService.nomUtilisateur }}
+      </p>
+      <p class="text-xs text-gray-400">
+        Administrateur · Hôtel Royal Angular
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Message de confirmation -->
+  <!-- *ngIf → affiche si message non vide -->
+  <div *ngIf="message"
+       class="bg-green-50 text-green-600 text-sm rounded-lg px-4 py-2 mb-4">
+    ✅ {{ message }}
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODE LECTURE                                -->
+  <!-- ============================================ -->
+  <div *ngIf="!modeEdition">
+
+    <!-- Nom d'affichage -->
+    <div class="mb-4">
+      <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">
+        Nom d'affichage
+      </p>
+      <!-- Interpolation → nom de l'utilisateur -->
+      <p class="text-sm font-semibold text-[#1e2a47]">
+        {{ authService.nomUtilisateur }}
+      </p>
+    </div>
+
+    <!-- Rôle -->
+    <div class="mb-6">
+      <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">
+        Rôle
+      </p>
+      <p class="text-sm font-semibold text-[#1e2a47]">Administrateur</p>
+    </div>
+
+    <!-- Bouton Modifier -->
+    <!-- (click) → Event Binding : appelle activerEdition() -->
+    <button
+      class="flex items-center gap-2 text-sm border border-gray-300
+             text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-50
+             transition-colors"
+      (click)="activerEdition()">
+      ✏️ Modifier le profil
+    </button>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODE ÉDITION                                -->
+  <!-- ============================================ -->
+  <div *ngIf="modeEdition">
+
+    <!-- Input nouveau nom -->
+    <!-- [(ngModel)] → Two-Way Binding -->
+    <div class="mb-4">
+      <label class="block text-xs text-gray-500 mb-1">Nouveau nom</label>
+      <input
+        type="text"
+        [(ngModel)]="nouveauNom"
+        name="nouveauNom"
+        placeholder="Votre nouveau nom"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+               focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    </div>
+
+    <!-- Boutons Sauvegarder + Annuler -->
+    <div class="flex gap-3">
+
+      <!-- Bouton Sauvegarder -->
+      <!-- (click) → Event Binding : appelle sauvegarder() -->
+      <button
+        class="bg-blue-700 text-white text-sm font-semibold px-5 py-2
+               rounded-lg hover:bg-blue-800 transition-colors"
+        (click)="sauvegarder()">
+        Sauvegarder
+      </button>
+
+      <!-- Bouton Annuler -->
+      <!-- (click) → Event Binding : appelle annuler() -->
+      <button
+        class="text-sm text-gray-500 px-5 py-2 rounded-lg
+               hover:bg-gray-100 transition-colors"
+        (click)="annuler()">
+        Annuler
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

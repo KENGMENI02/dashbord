@@ -1,0 +1,75 @@
+<!-- ================================================ -->
+<!-- COMPOSANT CARTE CHAMBRE (ENFANT)               -->
+<!-- [ngClass] → fond vert si dispo, rouge si occupée -->
+<!-- ================================================ -->
+<div [class]="'bg-white rounded-xl border-2 p-4 shadow-sm transition-all duration-200 hover:shadow-md ' + getClassesCarte()">
+
+  <!-- En-tête de la carte -->
+  <div class="flex items-center justify-between mb-2">
+    <div class="flex items-center gap-2">
+      <span class="text-base">🛏️</span>
+      <div>
+        <!-- Interpolation → numéro, type, étage -->
+        <p class="text-sm font-bold text-[#1e2a47]">
+          N° {{ chambre.numero }}
+        </p>
+        <p class="text-xs text-gray-400 uppercase tracking-wide">
+          {{ chambre.type }} · Étage {{ chambre.etage }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <!-- Interpolation → description de la chambre -->
+  <p class="text-xs text-gray-500 mb-3">{{ chambre.description }}</p>
+
+  <!-- Prix + Actions -->
+  <div class="flex items-center justify-between">
+
+    <!-- Prix par nuit → Interpolation -->
+    <p class="text-sm font-bold text-[#1e2a47]">
+      {{ chambre.prix }}€
+      <span class="text-xs font-normal text-gray-400">/ nuit</span>
+    </p>
+
+    <!-- Badge disponibilité -->
+    <!-- *ngIf → affiche "Disponible" si chambre.disponible = true -->
+    <span *ngIf="chambre.disponible"
+          class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">
+      ● Disponible
+    </span>
+    <!-- *ngIf → affiche "Occupée" si chambre.disponible = false -->
+    <span *ngIf="!chambre.disponible"
+          class="text-xs bg-red-100 text-red-500 px-2 py-0.5 rounded-full font-medium">
+      ● Occupée
+    </span>
+
+  </div>
+
+  <!-- Boutons d'action -->
+  <div class="flex gap-2 mt-3">
+
+    <!-- Bouton Voir → Event Binding appelle onVoirDetail() -->
+    <button
+      class="flex-1 text-xs border border-blue-300 text-blue-600 py-1.5
+             rounded-lg hover:bg-blue-50 transition-colors"
+      (click)="onVoirDetail()">
+      👁️ Voir
+    </button>
+
+    <!-- Bouton Occuper/Libérer → Event Binding appelle onToggle() -->
+    <!-- On utilise [class] au lieu de [ngClass] pour éviter les problèmes -->
+    <!-- de classes dynamiques avec Tailwind                               -->
+    <button
+      class="flex-1 text-xs py-1.5 rounded-lg transition-colors"
+      [class]="chambre.disponible
+        ? 'flex-1 text-xs py-1.5 rounded-lg bg-red-100 text-red-600 hover:bg-red-200'
+        : 'flex-1 text-xs py-1.5 rounded-lg bg-green-100 text-green-600 hover:bg-green-200'"
+      (click)="onToggle()">
+      {{ chambre.disponible ? 'Occuper' : 'Libérer' }}
+    </button>
+
+  </div>
+
+</div>

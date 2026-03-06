@@ -1,0 +1,95 @@
+<!-- ================================================ -->
+<!-- PAGE DASHBOARD                                  -->
+<!-- ================================================ -->
+
+<!-- En-tête -->
+<div class="mb-6">
+  <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">
+    Tableau de bord
+  </p>
+  <!-- Interpolation → affiche le nom de l'utilisateur connecté -->
+  <h1 class="text-2xl font-bold text-[#1e2a47]">
+    Bonjour, {{ authService.nomUtilisateur }}
+  </h1>
+  <p class="text-sm text-gray-400 mt-1">
+    Voici un aperçu de votre hôtel aujourd'hui
+  </p>
+</div>
+
+<!-- ============================================ -->
+<!-- CARTES STATISTIQUES                          -->
+<!-- ============================================ -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+  <!-- Carte 1 : Total Chambres -->
+  <div class="bg-white rounded-xl shadow-sm p-5 flex items-start gap-4
+              border border-gray-100">
+    <div class="bg-blue-100 text-blue-700 p-3 rounded-lg text-xl">🛏️</div>
+    <div>
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Total</p>
+      <!-- computed signal → s'appelle comme une fonction -->
+      <p class="text-2xl font-bold text-[#1e2a47]">{{ totalChambres() }}</p>
+      <p class="text-xs text-gray-500">Chambres au total</p>
+    </div>
+  </div>
+
+  <!-- Carte 2 : Chambres Disponibles (fond vert) -->
+  <div class="bg-white rounded-xl shadow-sm p-5 flex items-start gap-4
+              border border-gray-100">
+    <div class="bg-green-100 text-green-600 p-3 rounded-lg text-xl">✅</div>
+    <div>
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Libre</p>
+      <!-- NgClass → fond vert si chambresDisponibles > 0 -->
+      <p class="text-2xl font-bold text-green-600">{{ chambresDisponibles() }}</p>
+      <p class="text-xs text-gray-500">Chambres disponibles</p>
+    </div>
+  </div>
+
+  <!-- Carte 3 : Chambres Occupées -->
+  <div class="bg-white rounded-xl shadow-sm p-5 flex items-start gap-4
+              border border-gray-100">
+    <div class="bg-red-100 text-red-500 p-3 rounded-lg text-xl">🔴</div>
+    <div>
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Occupé</p>
+      <p class="text-2xl font-bold text-red-500">{{ chambresOccupees() }}</p>
+      <p class="text-xs text-gray-500">Chambres occupées</p>
+    </div>
+  </div>
+
+  <!-- Carte 4 : Total Réservations -->
+  <div class="bg-white rounded-xl shadow-sm p-5 flex items-start gap-4
+              border border-gray-100">
+    <div class="bg-purple-100 text-purple-600 p-3 rounded-lg text-xl">📋</div>
+    <div>
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Actif</p>
+      <p class="text-2xl font-bold text-purple-600">{{ totalReservations() }}</p>
+      <p class="text-xs text-gray-500">Réservations totales</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================ -->
+<!-- BARRE TAUX D'OCCUPATION                     -->
+<!-- ============================================ -->
+<div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100">
+  <div class="flex justify-between items-center mb-3">
+    <p class="text-sm font-semibold text-[#1e2a47]">Taux d'occupation</p>
+    <!-- Interpolation → affiche le pourcentage -->
+    <p class="text-sm font-bold text-blue-700">{{ tauxOccupation() }}%</p>
+  </div>
+
+  <!-- Barre de progression -->
+  <div class="w-full bg-gray-100 rounded-full h-3">
+    <div
+      class="bg-blue-700 h-3 rounded-full transition-all duration-500"
+      [style.width]="tauxOccupation() + '%'">
+    </div>
+  </div>
+
+  <!-- Légende -->
+  <div class="flex justify-between mt-2">
+    <p class="text-xs text-gray-400">0%</p>
+    <p class="text-xs text-gray-400">100%</p>
+  </div>
+</div>

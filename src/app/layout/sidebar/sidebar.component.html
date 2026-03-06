@@ -1,0 +1,84 @@
+<!-- ================================================ -->
+<!-- SIDEBAR                                          -->
+<!-- Desktop : toujours visible (md:flex)             -->
+<!-- Mobile  : visible si menuOuvert = true via       -->
+<!--           la topbar dans app.component           -->
+<!-- ================================================ -->
+<div class="sticky top-0 h-screen w-60 bg-white border-r border-gray-200
+            flex-col px-3 py-5 shrink-0 hidden md:flex"
+     [ngClass]="{ '!flex': menuOuvert }">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-3 mb-6">
+    <span class="text-2xl bg-blue-700 text-white p-2 rounded-lg">🏨</span>
+    <div>
+      <div class="font-bold text-sm text-[#1e2a47]">Hôtel Royal</div>
+      <div class="text-xs text-gray-400">Angulaire</div>
+    </div>
+  </div>
+
+  <!-- Avatar utilisateur -->
+  <div class="flex items-center gap-3 bg-gray-100 rounded-xl p-3 mb-6">
+    <div class="w-9 h-9 rounded-full bg-blue-700 text-white flex items-center
+                justify-center font-bold text-base shrink-0">
+      {{ authService.nomUtilisateur.charAt(0).toUpperCase() }}
+    </div>
+    <div class="overflow-hidden">
+      <div class="text-xs font-semibold text-[#1e2a47] truncate">
+        {{ authService.nomUtilisateur }}
+      </div>
+      <div class="text-xs text-gray-400">Administrateur</div>
+    </div>
+  </div>
+
+  <!-- LIENS DE NAVIGATION -->
+  <nav class="flex flex-col gap-1 flex-1">
+
+    <a routerLink="/dashboard"
+       routerLinkActive="!bg-blue-700 !text-white border-l-4 border-green-400 font-semibold"
+       class="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-600
+              text-sm hover:bg-gray-100 transition-colors no-underline">
+      🗂️ Tableau de bord
+    </a>
+
+    <a routerLink="/chambres"
+       routerLinkActive="!bg-blue-700 !text-white border-l-4 border-green-400 font-semibold"
+       class="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-600
+              text-sm hover:bg-gray-100 transition-colors no-underline">
+      🛏️ Chambres
+    </a>
+
+    <a routerLink="/reservations"
+       routerLinkActive="!bg-blue-700 !text-white border-l-4 border-green-400 font-semibold"
+       class="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-600
+              text-sm hover:bg-gray-100 transition-colors no-underline">
+      📋 Réservations
+    </a>
+
+    <a routerLink="/admin"
+       routerLinkActive="!bg-blue-700 !text-white border-l-4 border-green-400 font-semibold"
+       class="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-600
+              text-sm hover:bg-gray-100 transition-colors no-underline">
+      👥 Administrateur
+    </a>
+
+    <a routerLink="/profil"
+       routerLinkActive="!bg-blue-700 !text-white border-l-4 border-green-400 font-semibold"
+       class="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-600
+              text-sm hover:bg-gray-100 transition-colors no-underline">
+      👤 Profil
+    </a>
+
+  </nav>
+
+  <!-- BOUTON DÉCONNEXION -->
+  <div class="mt-auto pt-4 border-t border-gray-200">
+    <button
+      class="w-full text-left text-red-500 text-sm px-3 py-2 rounded-lg
+             hover:bg-red-50 transition-colors cursor-pointer"
+      (click)="onDeconnecter()">
+      ↪ Déconnexion
+    </button>
+  </div>
+
+</div>
